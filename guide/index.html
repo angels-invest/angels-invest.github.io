@@ -130,6 +130,30 @@ section.w>h2+p{margin-top:12px;max-width:560px}
 .end a{display:inline-block;margin-top:16px;background:#F2EFE6;color:var(--g);text-decoration:none;font-weight:700;padding:14px 20px;min-height:48px}
 [data-hidden]{display:none!important}
 
+.wmap{height:340px;margin-top:16px;border:2px solid var(--ink);background:#dfe6dd}
+.leaflet-container{font-family:"Golos Text",sans-serif}
+.wpin{width:30px;height:30px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--red);border:2px solid #fff;display:grid;place-items:center;box-shadow:0 2px 0 rgba(18,53,44,.4)}
+.wpin b{transform:rotate(45deg);color:#fff;font:700 13px/1 Oswald,sans-serif}
+.wpin.on{background:var(--g)}
+.stops{list-style:none;padding:0;margin:18px 0 0;border-top:2px solid var(--ink)}
+.stops li{display:grid;grid-template-columns:86px minmax(0,1fr);gap:12px;padding:12px 0;border-bottom:1px solid var(--rule);cursor:pointer}
+.stops img{width:86px;height:86px;object-fit:cover;display:block}
+.stops .n{font-family:Oswald,sans-serif;font-weight:600;color:var(--red);font-size:14px}
+.stops b{display:block;font-family:Oswald,sans-serif;font-weight:600;font-size:20px;line-height:1.05;margin-top:2px}
+.stops p{margin:4px 0 0;font-size:14px;color:var(--mut);line-height:1.4}
+.stops li:focus-visible{outline:3px solid var(--gold)}
+.wsheet{position:fixed;left:0;right:0;bottom:0;z-index:25;max-width:520px;margin:0 auto;background:var(--card);border:2px solid var(--ink);border-bottom:0;max-height:78vh;overflow-y:auto;padding-bottom:env(safe-area-inset-bottom);animation:wup .28s cubic-bezier(.2,.9,.3,1.1)}
+.wsheet[hidden]{display:none}
+@keyframes wup{from{transform:translateY(40px);opacity:0}to{transform:none;opacity:1}}
+.wsheet img{display:block;width:100%;height:220px;object-fit:cover}
+.wtxt{padding:14px 18px 20px}
+.wn{font-family:Oswald,sans-serif;font-weight:600;color:var(--red);font-size:15px}
+.wtxt h3{font-size:30px;margin:2px 0 6px}
+.wadr{font-size:14px;color:var(--mut);margin-bottom:10px}
+.wtxt a{display:inline-flex;align-items:center;min-height:46px;margin-top:6px;padding:0 16px;background:var(--ink);color:#fff;text-decoration:none;font-weight:700}
+.wclose{position:absolute;top:8px;right:8px;z-index:2;width:44px;height:44px;border:0;background:var(--card);font:700 26px/1 sans-serif;color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.wsheet{animation:none}}
+
 </style>
 </head>
 <body>
@@ -158,6 +182,9 @@ section.w>h2+p{margin-top:12px;max-width:560px}
   <a class="stamp wide" href="#loud" style="--c:#A8282C;--i:#FFF4E0"><span class="val">4 места</span>
    <svg viewBox="0 0 200 100" aria-hidden="true"><g stroke="#E6B54A" stroke-width="3" stroke-linecap="round"><path d="M52 40v-20M52 40l14-14M52 40h20M52 40l14 14M52 40l-14-14M52 40h-20M52 40l-14 14"/></g><g stroke="#FFF4E0" stroke-width="3" stroke-linecap="round"><path d="M140 30v-14M140 30l10-10M140 30h14M140 30l10 10M140 30l-10-10M140 30h-14M140 30l-10 10"/></g><g stroke="#F3B8B0" stroke-width="2.5" stroke-linecap="round"><path d="M100 52v-10M100 52l7-7M100 52h10M100 52l-7-7M100 52h-10"/></g><path d="M0 100V78l16-6 12 10 18-16 20 12 16-20 14 22 22-12 18 16 24-14 16 10 24-8v36z" fill="#5E1418"/><g fill="#E6B54A"><rect x="30" y="88" width="3" height="4"/><rect x="88" y="86" width="3" height="4"/><rect x="146" y="89" width="3" height="4"/></g></svg>
    <b>Шумно и празднично</b><small>Лопота, салют над Тбилиси, ярмарки, ночь у моря</small></a>
+  <a class="stamp wide" href="#walk" style="--c:#2E5C9A;--i:#EAF0FA"><span class="val">9 точек</span>
+   <svg viewBox="0 0 200 100" aria-hidden="true"><path d="M20 78C50 70 52 40 80 44s40 30 66 18 30-34 40-40" fill="none" stroke="#F4EBD2" stroke-width="3" stroke-dasharray="2 8" stroke-linecap="round"/><g fill="#E2A73A"><circle cx="20" cy="78" r="6"/><circle cx="80" cy="44" r="6"/><circle cx="146" cy="62" r="6"/></g><path d="M186 8a12 12 0 0 1 12 12c0 9-12 22-12 22s-12-13-12-22a12 12 0 0 1 12-12z" fill="#A8282C"/><circle cx="186" cy="20" r="4" fill="#fff"/></svg>
+   <b>Новогодний Тбилиси пешком</b><small>Маршрут с картой: ёлка, хинкали, вино, чурчхела, кофе и бар</small></a>
   <a class="stamp" href="#food" style="--c:#E2A73A;--i:#3A2208"><span class="val">8 регионов</span>
    <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 44q8 2 12 8q34 30 68 0q4-6 12-8q-6 10-12 12q-34 30-68 0q-6-2-12-12z" fill="#9A5410"/><path d="M14 52q36-14 72 0q-36 28-72 0z" fill="#C67A26"/><path d="M22 54q28-10 56 0q-28 18-56 0z" fill="#FFE7A6"/><circle cx="50" cy="56" r="8" fill="#F28C1E"/><circle cx="47.5" cy="53.5" r="2.2" fill="#FFD27A"/><rect x="60" y="49" width="9" height="6" fill="#FFF6D8" transform="rotate(12 64 52)"/></svg>
    <b>Что попробовать</b><small>Кухня по регионам</small></a>
@@ -261,6 +288,18 @@ section.w>h2+p{margin-top:12px;max-width:560px}
  </article>
 </section>
 
+<section class="w" id="walk">
+ <h2>Новогодний Тбилиси пешком</h2>
+ <p>Наш маршрут на один день: от книжного кафе в Старом городе через Сололаки и главную ёлку до Веры. Около 3 км, с остановками 5–6 часов. Нажмите на точку на карте, чтобы увидеть место.</p>
+ <div id="wmap" class="wmap" role="region" aria-label="Карта маршрута"></div>
+ <ol class="stops" id="wlist"></ol>
+ <div class="wsheet" id="wsheet" hidden>
+  <button class="wclose" id="wclose" aria-label="Закрыть">×</button>
+  <img id="wimg" alt="">
+  <div class="wtxt"><span class="wn" id="wnum"></span><h3 id="wtitle"></h3><p class="wadr" id="wadr"></p><p id="wdesc"></p><a id="wgo" target="_blank" rel="noopener">Открыть в картах</a></div>
+ </div>
+</section>
+
 <section class="w" id="food">
  <h2 style="font-size:44px">В каждом регионе своя Грузия на тарелке</h2>
  <p style="margin-top:12px">Хачапури есть везде, но в каждом регионе он свой. Вот что стоит попробовать там, где это готовят лучше всего.</p>
@@ -322,7 +361,7 @@ document.getElementById('sp').innerHTML=P.map(p=>`<div><span><b>${p[0]}</b><p>${
 <div class="nextbox" id="nx" data-hidden></div>
 <script>
 {
-const V=[["quiet","Тихо и атмосферно"],["loud","Шумно и празднично"],["food","Что попробовать"],["tradition","Традиции"],["tbilisi","Тбилиси"],["gifts","Подарки"],["practice","Практика"]];
+const V=[["quiet","Тихо и атмосферно"],["loud","Шумно и празднично"],["walk","Тбилиси пешком"],["food","Что попробовать"],["tradition","Традиции"],["tbilisi","Тбилиси"],["gifts","Подарки"],["practice","Практика"]];
 const bar=document.getElementById('bar'),nx=document.getElementById('nx'),chips=document.getElementById('chips');
 chips.innerHTML=V.map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
 const first=document.querySelector('header.hero');first.after(bar);
@@ -395,5 +434,38 @@ t.onclick=open;c.onclick=close;b.onclick=e=>{if(e.target===b)close()};
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!b.hidden)close()});
 }
 </script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/leaflet/1.9.4/leaflet.min.js"></script>
+<script>
+{
+const S=[
+["r-novel","Cafe Novel","Ахоспирели, 8/9, Старый город",41.69024,44.80376,"Книжное кафе в переулке у площади Гудиашвили: полки с книгами, пластинки, хороший кофе. Начните день здесь, пока город ещё тихий."],
+["r-8000","8000 Vintages","Реваза Табукашвили, 27, Сололаки",41.70198,44.79666,"Здесь мы покупаем вино. Каждое вино в магазине проходит слепую дегустацию, а выбор один из самых больших в Тбилиси. Есть подарочные коробки на 1, 2 и 6 бутылок, если везёте домой."],
+["r-sabatono","Сабатоно","Грибоедова, 30",41.70227,44.79196,"Самые вкусные хинкали по нашему опыту. Уютный грузинский ресторан в старом доме в двух шагах от Руставели. Вечером лучше бронировать."],
+["r-tree","Главная ёлка и новогодняя деревня","Площадь Первой Республики",41.70378,44.79221,"Главная ёлка города, ярмарочные домики и каток. Деревня работает до 14 января. Особенно красиво после 17:00, когда зажигают огни и подсветку Руставели."],
+["r-vintylator","Vintylator","Проспект Руставели, 46",41.70251,44.79208,"Винтажный магазин с яркой граффити-дверью: одежда, аксессуары и винтажные очки. Рядом в Вере есть и другие винтажки, можно пройтись по ним."],
+["r-badagi","Badagi","Романа Миминошвили, Вера",41.70653,44.7886,"Фирменный магазин, где продают самую вкусную чурчхелу в городе. Берите в подарок: здесь красиво упакуют."],
+["r-nmm","No More Mondays","Вашловани, Вера",41.70592,44.78828,"Маленькая кофейня с большими окнами напротив Стамбы. Хорошая точка, чтобы согреться и передохнуть перед вечером."],
+["r-stamba","Стамба","Мераба Коставы, 14",41.70566,44.78787,"Маст-хэв для любого путешествия в Тбилиси. Бывшая советская типография стала отелем, кафе и шоколадной мастерской. Зайдите просто посмотреть на пространство и выпить какао."],
+["r-shelf","shelf. Bar","Георгия Ахвледиани, 9, Вера",41.70558,44.7902,"Бар только открылся. Здесь комфортная русскоязычная атмосфера, уютно и без пафоса. Хорошее место, чтобы закончить день."]
+];
+const list=document.getElementById('wlist'),sh=document.getElementById('wsheet');
+list.innerHTML=S.map((s,i)=>`<li tabindex="0" data-i="${i}"><img src="img/${s[0]}.jpg" alt="${s[1]}" loading="lazy"><div><span class="n">Точка ${i+1}</span><b>${s[1]}</b><p>${s[2]}</p></div></li>`).join('');
+let map=null,mk=[];
+function openStop(i){const s=S[i];document.getElementById('wimg').src='img/'+s[0]+'.jpg';document.getElementById('wimg').alt=s[1];document.getElementById('wnum').textContent='Точка '+(i+1)+' из '+S.length;document.getElementById('wtitle').textContent=s[1];document.getElementById('wadr').textContent=s[2];document.getElementById('wdesc').textContent=s[5];document.getElementById('wgo').href='https://www.google.com/maps/search/?api=1&query='+s[3]+','+s[4];sh.hidden=false;sh.scrollTop=0;
+ if(map){map.flyTo([s[3],s[4]],17,{duration:.6});mk.forEach((m,k)=>m.getElement()&&m.getElement().firstChild.classList.toggle('on',k===i));}}
+list.addEventListener('click',e=>{const li=e.target.closest('li');if(li)openStop(+li.dataset.i)});
+list.addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closest('li');if(li)openStop(+li.dataset.i)}});
+document.getElementById('wclose').onclick=()=>{sh.hidden=true};
+function initMap(){if(map||typeof L==='undefined')return;const el=document.getElementById('wmap');if(!el.offsetWidth)return;
+ map=L.map(el,{scrollWheelZoom:false,tap:true}).setView([41.699,44.795],15);
+ L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+ L.polyline(S.map(s=>[s[3],s[4]]),{color:'#A8282C',weight:4,dashArray:'2 9',lineCap:'round'}).addTo(map);
+ mk=S.map((s,i)=>L.marker([s[3],s[4]],{icon:L.divIcon({className:'',html:`<div class="wpin"><b>${i+1}</b></div>`,iconSize:[30,30],iconAnchor:[15,30]}),title:s[1]}).addTo(map).on('click',()=>openStop(i)));
+ map.fitBounds(L.latLngBounds(S.map(s=>[s[3],s[4]])),{padding:[24,24]});}
+addEventListener('hashchange',()=>setTimeout(initMap,50));setTimeout(initMap,300);
+}
+</script>
+
 </body>
 </html>
