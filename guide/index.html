@@ -1,0 +1,399 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Грузия в январе</title>
+<meta name="claude:search" content="Путеводитель по Грузии на январские праздники от команды, которая живёт в Грузии. Два маршрута: тихо и атмосферно или шумно и празднично, региональная кухня, новогодние традиции, места в Тбилиси, практические советы. Журнальный дизайн в зелёной и кремовой гамме.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@500;600;700&family=Golos+Text:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--paper:#E7ECE5;--card:#F7F9F5;--ink:#12352C;--mut:#56685F;--g:#1F5A4A;--mint:#8FC2AE;--red:#A8282C;--gold:#E2A73A;--blue:#2E5C9A;--rule:rgba(18,53,44,.16)}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:16.5px/1.6 "Golos Text",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{margin:0;font-family:Oswald,"Arial Narrow",sans-serif;font-weight:600;line-height:.98;letter-spacing:-.005em}
+p{margin:0 0 12px}
+a{color:inherit}
+a:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.w{max-width:720px;margin:0 auto;padding:0 18px}
+section.w{padding-top:26px;padding-bottom:30px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+
+/* hero */
+.hero{position:relative;padding:calc(22px + env(safe-area-inset-top,0px)) 0 6px;overflow:hidden}
+.brand{font-family:Oswald,sans-serif;font-weight:600;font-size:17px;color:var(--g);margin:0 0 14px}
+.hero h1{font-size:clamp(70px,22vw,132px);line-height:.86;font-weight:700;color:var(--g);position:relative;z-index:1}
+.postmark{position:absolute;right:-18px;top:30px;width:150px;color:var(--red);transform:rotate(-14deg);opacity:.85;z-index:2;mix-blend-mode:multiply}
+.lead{margin:20px 0 0;max-width:470px;font-size:16.5px}
+
+/* stamps */
+.stamps{padding-top:18px}
+.sheet{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:12px}
+.stamp{--h:8px;position:relative;display:flex;flex-direction:column;text-decoration:none;padding:var(--h);
+ background:radial-gradient(circle at center,transparent 4.2px,#fff 4.8px) -8px -8px/16px 16px;}
+.stamp::before{content:"";position:absolute;inset:var(--h);background:var(--c)}
+.stamp>*{position:relative}
+.stamp svg{display:block;width:100%;aspect-ratio:1/1;padding:10px 10px 0}
+.stamp.wide{grid-column:span 2}
+.stamp.wide svg{aspect-ratio:2/1}
+.stamp b{display:block;padding:6px 12px 0;font-family:Oswald,sans-serif;font-weight:600;font-size:23px;line-height:1;color:var(--i);overflow-wrap:anywhere}
+.stamp.wide b{font-size:31px}
+.stamp small{display:block;padding:5px 12px 13px;font-size:13px;line-height:1.35;color:var(--i);opacity:.85}
+.stamp .val{position:absolute;top:calc(var(--h) + 8px);left:calc(var(--h) + 10px);font-family:Oswald,sans-serif;font-weight:600;font-size:14px;color:var(--i);z-index:2}
+.stamp{transition:transform .12s}
+.stamp:active{transform:rotate(-1.5deg) scale(.98)}
+
+/* top bar in sections */
+.bar{position:sticky;top:0;z-index:5;background:var(--paper);border-bottom:2px solid var(--ink);padding-top:env(safe-area-inset-top,0px)}
+.bar .in{max-width:720px;margin:0 auto;padding:10px 18px 8px;display:flex;align-items:center;gap:12px}
+.bar a.back{flex:none;text-decoration:none;font-weight:700;font-size:15px;background:var(--ink);color:var(--paper);padding:10px 14px;min-height:44px;display:flex;align-items:center}
+.bar .t{font-family:Oswald,sans-serif;font-weight:600;font-size:20px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.chips{display:flex;gap:0;overflow-x:auto;padding:0 18px;max-width:720px;margin:0 auto;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chips a{flex:none;text-decoration:none;font-size:14px;font-weight:600;padding:9px 12px 10px;border-bottom:3px solid transparent;min-height:40px;display:flex;align-items:center;color:var(--mut)}
+.chips a.on{border-color:var(--red);color:var(--ink)}
+
+/* section heads */
+section.w>h2{font-size:clamp(40px,11vw,60px);color:var(--g)}
+section.w>h2+p{margin-top:12px;max-width:560px}
+.loud>h2{color:var(--red)}
+
+/* places as postcards */
+.place{background:var(--card);margin-top:20px;border:1px solid var(--rule)}
+.place>div{padding:18px 18px 20px}
+.place h3{font-size:30px;color:var(--ink)}
+.place .meta{font-size:14px;color:var(--mut);margin:8px 0 12px;line-height:1.45}
+.place img.ph{display:block;width:100%;height:230px;object-fit:cover;border-bottom:1px solid var(--rule)}
+.place img.ph2{display:block;width:100%;height:auto;margin-top:14px}
+.tip{margin:16px 0 14px;padding:12px 14px;background:#FFF;border-left:4px solid var(--g);font-size:15.5px}
+.tip small{display:block;font-size:12.5px;color:var(--mut);margin-top:6px}
+.loud .tip{border-color:var(--red)}
+.try{display:flex;flex-wrap:wrap;gap:6px}
+.try span{font-size:13px;font-weight:600;padding:5px 10px;border:1.5px solid var(--g);color:var(--g)}
+.loud .try span{border-color:var(--red);color:var(--red)}
+.warn{font-size:14px;background:#FFF4DE;padding:10px 14px;margin-top:14px;border-left:4px solid var(--gold)}
+.days{list-style:none;padding:0;margin:4px 0 0;border-top:1px solid var(--rule)}
+.days li{font-size:15px;padding:10px 0;border-bottom:1px solid var(--rule)}
+.days b{display:block;font-family:Oswald,sans-serif;font-weight:600;font-size:16px;color:var(--red)}
+
+/* food */
+.food{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0;margin-top:18px;border-top:2px solid var(--ink)}
+.food div{padding:14px 14px 16px 0;border-bottom:1px solid var(--rule)}
+.food div:nth-child(odd){padding-right:16px;border-right:1px solid var(--rule)}
+.food div:nth-child(even){padding-left:16px}
+.food b{font-family:Oswald,sans-serif;font-weight:600;font-size:23px;display:block;line-height:1;color:#9A5A10}
+.food p{font-size:14.5px;margin:6px 0 0}
+@media(max-width:520px){.food{grid-template-columns:1fr}.food div:nth-child(odd),.food div:nth-child(even){padding:14px 0;border-right:0}}
+
+/* traditions as calendar leaves */
+.trad{margin-top:18px;display:flex;flex-direction:column;gap:10px}
+.trad>div{display:grid;grid-template-columns:78px minmax(0,1fr);background:var(--card);border:1px solid var(--rule)}
+.trad b.d{display:flex;flex-direction:column;align-items:center;justify-content:center;background:var(--blue);color:#fff;font-family:Oswald,sans-serif;font-size:28px;font-weight:600;line-height:1}
+.trad>div>span{padding:14px 16px}
+.trad span>b{font-family:Oswald,sans-serif;font-weight:600;font-size:21px}
+.trad p{margin:4px 0 0;font-size:15px}
+
+/* tbilisi list */
+.spots{margin-top:18px;border-top:2px solid var(--ink)}
+.spots div{padding:14px 0;border-bottom:1px solid var(--rule);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:12px}
+.spots b{font-weight:700}
+.spots p{margin:2px 0 0;font-size:14.5px;color:var(--mut)}
+.spots em{font-style:normal;font-size:13px;font-weight:600;color:var(--g);white-space:nowrap}
+
+/* gifts */
+.gifts{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:14px;margin-top:20px}
+.gifts article{background:var(--card);padding:8px 8px 14px;border:1px solid var(--rule)}
+.gifts img{display:block;width:100%;aspect-ratio:1/1;object-fit:cover}
+.gifts div{padding:12px 6px 0}
+.gifts b{font-family:Oswald,sans-serif;font-weight:600;font-size:22px;line-height:1.05;display:block}
+.gifts p{font-size:14px;margin:6px 0 0}
+.gifts small{display:block;font-size:13px;color:var(--red);font-weight:600;margin-top:8px}
+@media(max-width:520px){.gifts{grid-template-columns:1fr}.gifts img{aspect-ratio:4/3}}
+
+/* practice */
+.prac{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:18px}
+.prac div{padding:14px 16px;background:var(--ink);color:var(--paper)}
+.prac b{display:block;font-family:Oswald,sans-serif;font-weight:600;font-size:19px}
+.prac p{margin:6px 0 0;font-size:14px;opacity:.9}
+@media(max-width:520px){.prac{grid-template-columns:1fr}}
+
+/* next / footer */
+.nextbox{max-width:720px;margin:0 auto;padding:0 18px 34px;display:flex;gap:10px;flex-wrap:wrap}
+.nextbox a{flex:1 1 220px;text-decoration:none;padding:15px 18px;font-weight:700;min-height:54px;display:flex;align-items:center;justify-content:space-between}
+.nextbox a.n{background:var(--g);color:#fff}
+.nextbox a.m{border:2px solid var(--ink)}
+.end{background:var(--g);color:#F2EFE6;padding:40px 18px calc(44px + env(safe-area-inset-bottom,0px))}
+.end>*{max-width:720px;margin-left:auto;margin-right:auto}
+.end h2{font-size:40px}
+.end p{margin-top:12px;opacity:.9}
+.end a{display:inline-block;margin-top:16px;background:#F2EFE6;color:var(--g);text-decoration:none;font-weight:700;padding:14px 20px;min-height:48px}
+[data-hidden]{display:none!important}
+
+</style>
+</head>
+<body>
+
+<header class="hero" data-view="menu">
+ <div class="w">
+  <p class="brand">Angels Media</p>
+  <h1>Грузия<br>в январе</h1>
+  <svg class="postmark" viewBox="0 0 160 160" aria-hidden="true">
+   <defs><path id="pmc" d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs>
+   <circle cx="80" cy="80" r="70" fill="none" stroke="currentColor" stroke-width="3"/>
+   <circle cx="80" cy="80" r="44" fill="none" stroke="currentColor" stroke-width="2"/>
+   <text font-family="Oswald" font-size="15" font-weight="600" letter-spacing="3" fill="currentColor"><textPath href="#pmc">ТБИЛИСИ ✶ БАТУМИ ✶ КАЗБЕГИ ✶ КАХЕТИЯ ✶</textPath></text>
+   <text x="80" y="76" text-anchor="middle" font-family="Oswald" font-size="20" font-weight="700" fill="currentColor">31.12</text>
+   <text x="80" y="98" text-anchor="middle" font-family="Oswald" font-size="20" font-weight="700" fill="currentColor">07.01</text>
+  </svg>
+  <p class="lead">Мы живём в Грузии от 4 до 10 лет. Здесь места, где мы сами встречаем Новый год и Рождество. Выберите марку, и откроется раздел.</p>
+ </div>
+</header>
+
+<section class="w stamps" data-view="menu">
+ <div class="sheet">
+  <a class="stamp wide" href="#quiet" style="--c:#1F5A4A;--i:#EFEAE0"><span class="val">3 места</span>
+   <svg viewBox="0 0 200 100" aria-hidden="true"><circle cx="158" cy="26" r="11" fill="#E6B54A"/><path d="M0 100 60 34l30 30 38-46 42 52 30-20v50z" fill="#8FC2AE"/><path d="M128 18l14 18-6-2-8 7-7-7-7 3z" fill="#fff"/><path d="M0 100l44-26 40 14 46-24 70 36z" fill="#123A30"/><path d="M78 92V76l7-8 7 8v16z M84 62h2v6h-2z" fill="#EFEAE0"/></svg>
+   <b>Тихо и атмосферно</b><small>Горы, маленькие города, вино у камина</small></a>
+  <a class="stamp wide" href="#loud" style="--c:#A8282C;--i:#FFF4E0"><span class="val">4 места</span>
+   <svg viewBox="0 0 200 100" aria-hidden="true"><g stroke="#E6B54A" stroke-width="3" stroke-linecap="round"><path d="M52 40v-20M52 40l14-14M52 40h20M52 40l14 14M52 40l-14-14M52 40h-20M52 40l-14 14"/></g><g stroke="#FFF4E0" stroke-width="3" stroke-linecap="round"><path d="M140 30v-14M140 30l10-10M140 30h14M140 30l10 10M140 30l-10-10M140 30h-14M140 30l-10 10"/></g><g stroke="#F3B8B0" stroke-width="2.5" stroke-linecap="round"><path d="M100 52v-10M100 52l7-7M100 52h10M100 52l-7-7M100 52h-10"/></g><path d="M0 100V78l16-6 12 10 18-16 20 12 16-20 14 22 22-12 18 16 24-14 16 10 24-8v36z" fill="#5E1418"/><g fill="#E6B54A"><rect x="30" y="88" width="3" height="4"/><rect x="88" y="86" width="3" height="4"/><rect x="146" y="89" width="3" height="4"/></g></svg>
+   <b>Шумно и празднично</b><small>Лопота, салют над Тбилиси, ярмарки, ночь у моря</small></a>
+  <a class="stamp" href="#food" style="--c:#E2A73A;--i:#3A2208"><span class="val">8 регионов</span>
+   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M4 44q8 2 12 8q34 30 68 0q4-6 12-8q-6 10-12 12q-34 30-68 0q-6-2-12-12z" fill="#9A5410"/><path d="M14 52q36-14 72 0q-36 28-72 0z" fill="#C67A26"/><path d="M22 54q28-10 56 0q-28 18-56 0z" fill="#FFE7A6"/><circle cx="50" cy="56" r="8" fill="#F28C1E"/><circle cx="47.5" cy="53.5" r="2.2" fill="#FFD27A"/><rect x="60" y="49" width="9" height="6" fill="#FFF6D8" transform="rotate(12 64 52)"/></svg>
+   <b>Что попробовать</b><small>Кухня по регионам</small></a>
+  <a class="stamp" href="#tradition" style="--c:#2E5C9A;--i:#EAF0FA"><span class="val">4 даты</span>
+   <svg viewBox="0 0 100 100" aria-hidden="true"><g fill="none" stroke="#F4EBD2" stroke-width="2.4" stroke-linecap="round"><path d="M50 14q-6 6 0 10q6 4 0 10"/><path d="M42 34q8 6 16 0"/><path d="M38 44q12 8 24 0"/><path d="M34 54q16 9 32 0"/><path d="M30 64q20 10 40 0"/><path d="M26 74q24 11 48 0"/></g><path d="M48 76h4v12h-4z" fill="#C9A86A"/><circle cx="50" cy="12" r="3" fill="#E6B54A"/></svg>
+   <b>Традиции</b><small>Чичилаки, меквле, Алило</small></a>
+  <a class="stamp" href="#tbilisi" style="--c:#8FC2AE;--i:#12352C"><span class="val">7 мест</span>
+   <svg viewBox="0 0 100 100" aria-hidden="true"><path d="M10 92V48l14-10 14 10v44z" fill="#EFEAE0"/><path d="M40 92V40l16-12 16 12v52z" fill="#F7F1E3"/><path d="M74 92V54l10-8 10 8v38z" fill="#EFEAE0"/><path d="M38 58h36v6H38z" fill="#1F5A4A"/><g stroke="#1F5A4A" stroke-width="2"><path d="M42 64v12M48 64v12M54 64v12M60 64v12M66 64v12M72 64v12"/></g><path d="M38 76h36v4H38z" fill="#1F5A4A"/><rect x="18" y="56" width="8" height="10" fill="#1F5A4A"/><rect x="80" y="62" width="7" height="9" fill="#1F5A4A"/></svg>
+   <b>Тбилиси</b><small>Места, которые советуем друзьям</small></a>
+  <a class="stamp" href="#gifts" style="--c:#12352C;--i:#EFEAE0"><span class="val">9 мест</span>
+   <svg viewBox="0 0 100 100" aria-hidden="true"><rect x="22" y="44" width="56" height="44" fill="#A8282C"/><rect x="18" y="34" width="64" height="14" fill="#C23A3A"/><rect x="45" y="34" width="10" height="54" fill="#E6B54A"/><path d="M50 34q-18-20-22-6q0 8 22 6q18-20 22-6q0 8-22 6z" fill="none" stroke="#E6B54A" stroke-width="4"/></svg>
+   <b>Подарки</b><small>9 магазинов с адресами</small></a>
+  <a class="stamp wide" href="#practice" style="--c:#F7F9F5;--i:#12352C"><span class="val">6 советов</span>
+   <svg viewBox="0 0 200 100" aria-hidden="true"><path d="M100 14l40 70H60z" fill="#fff" stroke="#A8282C" stroke-width="7" stroke-linejoin="round"/><path d="M82 72q10-26 18-26q8 0 18 26" fill="none" stroke="#12352C" stroke-width="4"/><g fill="#8FC2AE"><circle cx="30" cy="30" r="3"/><circle cx="170" cy="40" r="3"/><circle cx="44" cy="70" r="2"/><circle cx="160" cy="76" r="2"/></g></svg>
+   <b>Практика</b><small>Страховка, перевалы, резина, 112, выходные дни</small></a>
+ </div>
+</section>
+
+<section class="w" id="quiet">
+ <h2 style="font-size:44px">Тихо и атмосферно</h2>
+ <p style="margin-top:12px">Для тех, кто едет в Грузию выдохнуть: снег, тишина, тёплый хлеб из тоне и бокал вина у огня.</p>
+
+ <article class="place">
+  <div>
+   <h3>Сигнахи и Кахетия</h3>
+   <p class="meta">1,5-2 часа от Тбилиси<br>теплее, чем в горах</p>
+   <p>Маленький город на холме с крепостной стеной и видом на Алазанскую долину и заснеженный Кавказ. Зимой туристов мало, и в январе здесь особенно тихо. Рядом монастырь Бодбе, вокруг семейные винодельни, где вино делают в квеври, глиняных кувшинах в земле.</p>
+   <div class="tip">Остановитесь в семейном гестхаусе, а не в отеле: хозяева накормят домашним, а вечером позовут к столу.<small>Совет команды Angels</small></div>
+   <div class="try"><span>Вино из квеври</span><span>Мцвади на углях лозы</span><span>Чурчхела</span><span>Шоти из тоне</span></div>
+  </div>
+ </article>
+
+ <article class="place">
+  <div>
+   <h3>Казбеги (Степанцминда)</h3>
+   <p class="meta">3 часа от Тбилиси через Крестовый перевал<br>снег гарантирован</p>
+   <p>Деревня у подножия Казбека и церковь Гергети на высоте больше 2 000 метров, к которой зимой поднимаются пешком по снегу или на внедорожнике. В ясный день вид такой, что про телефон забываешь.</p>
+   <div class="tip">По дороге остановитесь в Пасанаури: хинкали здесь считаются самыми правильными в Грузии.<small>Совет команды Angels</small></div>
+   <div class="try"><span>Хинкали в Пасанаури</span><span>Горный мёд</span><span>Хачапури в печи</span></div>
+   <p class="warn">В снегопад Крестовый перевал закрывают, иногда на несколько дней. Проверяйте дорогу утром перед выездом и не планируйте в Казбеги день вылета.</p>
+  </div>
+ </article>
+
+ <article class="place">
+  <div>
+   <h3>Боржоми и Бакуриани</h3>
+   <p class="meta">2,5-3 часа от Тбилиси<br>для семей с детьми</p>
+   <p>Боржоми: старый курортный парк и горячие серные бассейны под открытым небом, в которых особенно хорошо сидеть, когда вокруг снег. Выше в горах Бакуриани с пологими трассами, на которых учатся кататься дети.</p>
+   <div class="try"><span>Боржоми прямо из источника</span><span>Горячие серные бассейны</span><span>Детские трассы</span></div>
+  </div>
+ </article>
+</section>
+
+<section class="w loud" id="loud">
+ <h2 style="font-size:44px">Шумно и празднично</h2>
+ <p style="margin-top:12px">Для тех, кто хочет музыки, огней и людей на улицах.</p>
+
+ <article class="place">
+  <img class="ph" src="img/lopota-lake.jpg" alt="Озеро Лопота в горах Кахетии" loading="lazy">
+  <div>
+   <h3>Новый год на озере Лопота</h3>
+   <p class="meta">Кахетия, около 2 часов от Тбилиси<br>31 декабря – 3 января</p>
+   <p>Курорт Lopota Lake на берегу озера в Кахетии устраивает праздник на четыре дня. Хороший вариант, если хочется и праздника, и природы, и отдыха с детьми.</p>
+   <ul class="days">
+    <li><b>31 декабря</b>Гала-ужин, концерт (Георгий Гигашвили, Нини Нуцубидзе, Като Кварацхелия, Никала) и диджей-сет в Lopota Jazz Club</li>
+    <li><b>1 января</b>Рождественская деревня у воды: горячий шоколад, диджей, для детей теневой театр и фонарики. Вечером проект Serious Music</li>
+    <li><b>2–3 января</b>Музыка по всему курорту, СПА, каток, вино в Château Buera, прогулки вокруг озера</li>
+   </ul>
+   <img class="ph2" src="img/lopota-village.jpg" alt="Рождественская деревня на курорте Лопота" loading="lazy">
+   <div class="tip">Номера на новогодние даты разбирают заранее: если решили, бронируйте сейчас.<small>Совет команды Angels</small></div>
+   <div class="try"><span>Гала-ужин 31 декабря</span><span>Рождественская деревня</span><span>Каток и СПА</span><span>Вино Château Buera</span></div>
+  </div>
+ </article>
+
+ <article class="place">
+  <div>
+   <h3>Новогодняя ночь в Тбилиси</h3>
+   <p class="meta">31 декабря<br>весь город</p>
+   <p>В полночь салют запускают не только на площадях, а почти с каждого двора и балкона, и небо над городом горит минут двадцать. Главная ёлка стоит на площади Первой Республики, вдоль Руставели огни и музыка.</p>
+   <div class="tip">Встречайте полночь там, откуда видно весь город: на Мтацминде или на смотровой у Нарикалы. Подниматься лучше заранее, к одиннадцати.<small>Совет команды Angels</small></div>
+   <div class="try"><span>Салют над всем городом</span><span>Ёлка на площади Первой Республики</span><span>Гозинаки</span></div>
+  </div>
+ </article>
+
+ <article class="place">
+  <div>
+   <h3>Ярмарки и Алило</h3>
+   <p class="meta">Тбилиси<br>с середины декабря до 7 января</p>
+   <p>7 января, на Рождество, по Тбилиси проходит Алило: шествие в национальных костюмах с песнями, сбор угощений для тех, кому они нужнее. Перед праздниками в городе работают новогодние ярмарки, одна из самых красивых в этом году в отеле Biltmore.</p>
+   <div class="try"><span>Шествие Алило 7 января</span><span>Ярмарка в Biltmore</span><span>Глинтвейн и чурчхела</span></div>
+  </div>
+ </article>
+
+ <article class="place">
+  <div>
+   <h3>Батуми у моря</h3>
+   <p class="meta">Самый тёплый январь в Грузии<br>около +10 днём</p>
+   <p>Новый год на набережной у моря вместо сугробов. Город в огнях, рестораны работают допоздна, а 1 января можно гулять по пустому бульвару в лёгкой куртке.</p>
+   <div class="try"><span>Аджарули хачапури</span><span>Борано</span><span>Прогулка по бульвару</span></div>
+  </div>
+ </article>
+</section>
+
+<section class="w" id="food">
+ <h2 style="font-size:44px">В каждом регионе своя Грузия на тарелке</h2>
+ <p style="margin-top:12px">Хачапури есть везде, но в каждом регионе он свой. Вот что стоит попробовать там, где это готовят лучше всего.</p>
+ <div class="food" id="fd"></div>
+</section>
+
+<section class="w" id="tradition">
+ <h2 style="font-size:44px">Как Грузия встречает январь</h2>
+ <div class="trad">
+  <div><b class="d">31.12</b><span><b>Чичилаки</b><p>Вместо ёлки или рядом с ней ставят чичилаки: деревце из тонкой ореховой стружки. Перед праздниками их продают прямо на рынках и на улицах. На Крещение, 19 января, чичилаки сжигают, и вместе с ним уходят беды старого года.</p></span></div>
+  <div><b class="d">1.01</b><span><b>Меквле</b><p>Первый гость в новом году. Считается, что он приносит в дом удачу на весь год, поэтому меквле выбирают заранее: доброго и удачливого человека.</p></span></div>
+  <div><b class="d">2.01</b><span><b>Бедоба</b><p>День судьбы: каким будет 2 января, таким будет и весь год. Поэтому в этот день стараются не ссориться и провести его весело.</p></span></div>
+  <div><b class="d">7.01</b><span><b>Рождество и Алило</b><p>Грузия празднует Рождество 7 января. Утром по улицам идёт шествие Алило, а на стол ставят гурийские пироги с яйцом и сациви.</p></span></div>
+ </div>
+</section>
+
+<section class="w" id="tbilisi">
+ <h2 style="font-size:44px">Места, которые мы советуем друзьям</h2>
+ <div class="spots" id="sp"></div>
+ <p style="font-size:13px;color:var(--mut);margin-top:12px">В полной версии у каждого места будет адрес, часы работы в праздники и точка на карте.</p>
+</section>
+
+<section class="w" id="gifts">
+ <h2 style="font-size:44px">Где искать подарки</h2>
+ <p style="margin-top:12px">Если хочется привезти домой не магнит, а что-то грузинское и необычное.</p>
+ <div class="gifts" id="gf"></div>
+</section>
+
+<section class="w" id="practice">
+ <h2 style="font-size:44px">Чтобы праздник не испортился</h2>
+ <div class="prac">
+  <div><b>Страховка</b><p>С 1 января 2026 года без полиса в Грузию не въехать. Оформите до вылета.</p></div>
+  <div><b>Перевалы</b><p>Крестовый перевал по дороге в Казбеги и Гудаури в снегопад закрывают. Проверяйте утром.</p></div>
+  <div><b>Резина</b><p>В горы только на зимней резине, лучше иметь с собой цепи. В прокате уточните заранее.</p></div>
+  <div><b>Номер 112</b><p>Единый экстренный номер: полиция, скорая, спасатели в горах.</p></div>
+  <div><b>1-2 и 7 января</b><p>Многие магазины, обменники и банки закрыты. Наличные снимите заранее.</p></div>
+  <div><b>Тушети и Хевсурети</b><p>Зимой туда не попасть: дороги закрыты до лета.</p></div>
+ </div>
+ <p style="font-size:13px;color:var(--mut);margin-top:14px">В полной версии: курорты кроме Гудаури со скипасами и фрирайдом, аренда машины, где менять деньги в горах.</p>
+</section>
+
+<footer class="end">
+ <h2>Хотите остаться подольше?</h2>
+ <p style="max-width:460px;margin:12px auto 0;opacity:.88">Многие из нас когда-то приехали в Грузию на праздники и остались. Подскажем, где искать жильё в Тбилиси и Батуми.</p>
+ <a href="https://t.me/AngelsInvestment">Канал Angels Media | Грузия</a>
+</footer>
+
+<script>
+{
+const F=[["Мегрелия","Острая и сырная: эларджи (кукурузная каша гоми с сулугуни), кучмачи, мегрельский хачапури с сыром сверху"],["Аджария","Хачапури лодочкой с яйцом и маслом и борано, сыр, растопленный в масле"],["Имерети","Классический имерули хачапури, пхали из шпината и свёклы с орехами, мчади"],["Гурия","Гурули: рождественский пирог-полумесяц с сыром и варёным яйцом, его пекут именно к 7 января"],["Рача","Лобиани с ветчиной и знаменитая рачинская копчёная ветчина"],["Сванетия","Кубдари, пирог с рубленым мясом и пряностями, и сванская соль, которую везут домой в подарок"],["Кахетия","Мцвади на углях виноградной лозы, чурчхела и вино из квеври"],["Мтиулети","Пасанаури считают родиной хинкали: здесь их лепят с горным мясом и зеленью"]];
+document.getElementById('fd').innerHTML=F.map(f=>`<div><b>${f[0]}</b><p>${f[1]}</p></div>`).join('');
+const P=[["Ресторан Istoria у Пёстрой бани","Абанотубани, старый город. Красивая дорога к нему через банный квартал","Ужин"],["Площадь Гудиашвили","Одна из самых красивых площадей старого Тбилиси, особенно вечером","Прогулка"],["Серные бани Абанотубани","Горячая серная вода из-под земли: лучшее, что можно сделать в холодный день","Тепло"],["Вид на Казбек из Тбилиси","В ясный морозный день из города виден Кавказский хребет и вершина Казбека","Вид"],["Лес Сабадури","Заповедный лес в 30-40 минутах от Тбилиси, зимой в снегу","На день"],["Mze House","Подарки и сувениры от грузинских мастеров","Подарки"],["Toffeedia","Ириски с необычными вкусами: сладкий подарок из Грузии","Подарки"]];
+const G=[["weseeitems","weseeitems","Концептуальный магазин украшений, подарков и искусства в историческом доме в Сололаки: грузинские и международные дизайнеры, местные художники. Присмотритесь к гифт-боксам","Або Тбилели, 6"],["chemisuli","Chemi Suli","Парфюмерная студия: ароматы ручной работы, вдохновлённые Грузией, от гор до Сололаки и Ваке. Парфюм, свечи, диффузоры, подарочные боксы и новогодние мастер-классы","Галактиона Табидзе, 24"],["biloba","Biloba","Мастерская кожаных сумок и аксессуаров с чистыми линиями. Идеальный маленький подарок: кожаная шишка на ёлку","Мицкевича, 29а"],["maison","Maison Artisan","Шоурум и ювелирная мастерская: украшения грузинских брендов, которых нет в других концепт-сторах, сувениры, свечи и керамика. Новогодняя упаковка в комплекте","Михеила Цинамдзгвришвили, 25"],["karaqi","Karaqi","За сладкими подарками: рождественские штоллены двух размеров, новогодние торты и десерты","Дзмеби Зубалашвилеби, 9/7"],["itaka","Itaka bookstore","Книжный, где есть и новинки, и классика, и совсем винтажные издания","Шота Нишнианидзе, 5"],["bitadze","Bitadze tea shop","Магазин-музей грузинского чая: десятки сортов, в том числе чай из листьев черники, и всё для заваривания","Галактиона Табидзе, 15"],["khma","THE KHMA","Грузинский бренд одежды с остроумными надписями: футболки, кепки, лонгсливы","Симона Джанашиа, 5"],["ratto","Ratto bistro","В бистро целая полка фирменного мерча: кружки, зажигалки, брелоки, футболки, а ещё острый мёд, масло и напитки в бутылках","Вукола Беридзе, 9"]];
+document.getElementById('gf').innerHTML=G.map(g=>`<article><img src="img/${g[0]}.jpg" alt="${g[1]}" loading="lazy"><div><b>${g[1]}</b><p>${g[2]}</p><small>${g[3]}</small></div></article>`).join('');
+document.getElementById('sp').innerHTML=P.map(p=>`<div><span><b>${p[0]}</b><p>${p[1]}</p></span><em>${p[2]}</em></div>`).join('');
+}
+</script>
+<div class="bar" id="bar" data-hidden><div class="in"><a class="back" href="#menu">← Меню</a><span class="t" id="bt"></span></div><div class="chips" id="chips"></div></div>
+<div class="nextbox" id="nx" data-hidden></div>
+<script>
+{
+const V=[["quiet","Тихо и атмосферно"],["loud","Шумно и празднично"],["food","Что попробовать"],["tradition","Традиции"],["tbilisi","Тбилиси"],["gifts","Подарки"],["practice","Практика"]];
+const bar=document.getElementById('bar'),nx=document.getElementById('nx'),chips=document.getElementById('chips');
+chips.innerHTML=V.map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
+const first=document.querySelector('header.hero');first.after(bar);
+const secs=V.map(v=>document.getElementById(v[0]));
+const menuEls=[...document.querySelectorAll('[data-view=menu]')];
+function show(){
+ const h=location.hash.slice(1);const i=V.findIndex(v=>v[0]===h);
+ const inMenu=i<0;
+ menuEls.forEach(e=>inMenu?e.removeAttribute('data-hidden'):e.setAttribute('data-hidden',''));
+ secs.forEach((s,k)=>k===i?s.removeAttribute('data-hidden'):s.setAttribute('data-hidden',''));
+ if(inMenu){bar.setAttribute('data-hidden','');nx.setAttribute('data-hidden','');}
+ else{bar.removeAttribute('data-hidden');document.getElementById('bt').textContent=V[i][1];
+  chips.querySelectorAll('a').forEach((a,k)=>a.classList.toggle('on',k===i));
+  const on=chips.children[i];if(on)chips.scrollLeft=on.offsetLeft-(chips.clientWidth-on.offsetWidth)/2;
+  const n=V[(i+1)%V.length];secs[i].after(nx);nx.removeAttribute('data-hidden');
+  nx.innerHTML=`<a class="n" href="#${n[0]}">Дальше: ${n[1]} <span>→</span></a><a class="m" href="#menu">Все разделы</a>`;}
+ window.scrollTo(0,0);
+}
+history.scrollRestoration='manual';addEventListener('hashchange',show);show();addEventListener('load',()=>setTimeout(()=>scrollTo(0,0),30));
+}
+</script>
+<style>
+.gtab{position:fixed;right:0;bottom:22%;z-index:20;display:flex;align-items:center;gap:8px;border:0;cursor:pointer;background:var(--red);color:#FFF4E0;font:600 15px/1.15 "Golos Text",sans-serif;padding:12px 12px 12px 10px;max-width:150px;text-align:left;font-size:14px;box-shadow:-4px 4px 0 var(--ink);transform:translateX(0);animation:gpeek 3.2s ease-in-out 1.2s 2}
+.gtab svg{flex:none;width:34px;height:34px}
+.gtab[hidden]{display:none}
+@keyframes gpeek{0%,70%,100%{transform:translateX(0)}78%{transform:translateX(-10px)}86%{transform:translateX(0)}92%{transform:translateX(-5px)}}
+.gbox{position:fixed;inset:0;z-index:30;display:grid;place-items:end center;background:rgba(18,53,44,.55);padding:16px}
+.gbox[hidden]{display:none}
+.gcard{position:relative;width:100%;max-width:440px;max-height:calc(100vh - 32px);overflow-y:auto;background:var(--card);border:2px solid var(--ink);padding:0 0 18px;margin-bottom:max(8px,env(safe-area-inset-bottom));transform:translateY(30px);opacity:0;transition:transform .35s cubic-bezier(.2,.9,.3,1.2),opacity .25s}
+.gbox.open .gcard{transform:none;opacity:1}
+.gift{display:block;width:110px;height:100px;margin:22px auto 0;overflow:visible}
+.gift .lid{transform-origin:20px 40px;transition:transform .6s cubic-bezier(.3,1.4,.5,1) .25s}
+.gbox.open .gift .lid{transform:translate(-4px,-12px) rotate(-20deg)}
+.gift .spark{opacity:0;transition:opacity .3s .7s}
+.gbox.open .gift .spark{opacity:1}
+.gbody{padding:4px 20px 0;opacity:0;transition:opacity .35s .75s}
+.gbox.open .gbody{opacity:1}
+.gbody h3{font-size:30px;color:var(--red);margin-bottom:10px}
+.gbody p{font-size:15.5px}
+.gph{display:block;width:100%;height:150px;object-fit:cover;margin:0 0 12px}
+.gbody .where{background:#FFF4DE;border-left:4px solid var(--gold);padding:10px 14px;font-size:15px;margin:12px 0}
+.gclose{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:700 26px/1 sans-serif;color:var(--ink);cursor:pointer}
+@media (prefers-reduced-motion:reduce){.gtab{animation:none}.gcard,.gift .lid,.gbody,.gift .spark{transition:none}}
+</style>
+<button class="gtab" id="gtab" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="17" width="26" height="18" fill="#FFF4E0"/><rect x="5" y="11" width="30" height="7" fill="#E2A73A"/><rect x="18" y="11" width="4" height="24" fill="#A8282C"/><path d="M20 11q-8-9-10-3q0 4 10 3q8-9 10-3q0 4-10 3z" fill="none" stroke="#E2A73A" stroke-width="2.5"/></svg>Распаковать подарочный совет</button>
+<div class="gbox" id="gbox" hidden role="dialog" aria-modal="true" aria-labelledby="gt">
+ <div class="gcard">
+  <button class="gclose" id="gclose" aria-label="Закрыть">×</button>
+  <svg class="gift" viewBox="0 0 120 110" aria-hidden="true">
+   <g class="spark" stroke="#E2A73A" stroke-width="3" stroke-linecap="round"><path d="M60 8v10M38 16l6 8M82 16l-6 8"/></g>
+   <rect x="22" y="52" width="76" height="52" fill="#A8282C"/><rect x="55" y="52" width="10" height="52" fill="#E2A73A"/>
+   <g class="lid"><rect x="16" y="38" width="88" height="16" fill="#C23A3A"/><rect x="55" y="38" width="10" height="16" fill="#E2A73A"/><path d="M60 38q-20-22-26-8q0 9 26 8q20-22 26-8q0 9-26 8z" fill="none" stroke="#E2A73A" stroke-width="5"/></g>
+  </svg>
+  <div class="gbody">
+   <h3 id="gt">Купите чичилаки</h3>
+   <img class="gph" src="img/chichilaki.jpg" alt="Чичилаки на рынке в Тбилиси" loading="lazy">
+   <p>Чичилаки это грузинская новогодняя ёлочка. Её вручную строгают из веток орешника: срезают тонкие слои древесины, и они закручиваются в пушистые завитки. За сходство с бородой её ещё называют «бородой святого Василия». Украшают сухофруктами, сладостями, гранатами и лентами.</p>
+   <p>Самое приятное в конце праздников: чичилаки сжигают, и вместе с ним уходят все невзгоды старого года. Освобождается место для самого хорошего и нового.</p>
+   <div class="where"><b>Сколько стоит</b><br>Маленькие 5–10 ₾, средние и крупные 10–15 ₾, декоративные около 20 ₾. Чичилаки в человеческий рост может стоить до 300 ₾.</div>
+   <div class="where"><b>Где купить в Тбилиси</b><br>Дезертирский рынок, рынок у Дворца спорта, рынок Самгори, рынок у метро Варкетили, рынки Глдани.</div>
+  </div>
+ </div>
+</div>
+<script>
+{
+const t=document.getElementById('gtab'),b=document.getElementById('gbox'),c=document.getElementById('gclose');
+const open=()=>{b.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('open')));c.focus()};
+const close=()=>{b.classList.remove('open');setTimeout(()=>{b.hidden=true;t.focus()},250)};
+t.onclick=open;c.onclick=close;b.onclick=e=>{if(e.target===b)close()};
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!b.hidden)close()});
+}
+</script>
+</body>
+</html>
