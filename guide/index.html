@@ -459,7 +459,7 @@ list.addEventListener('keydown',e=>{if(e.key==='Enter'){const li=e.target.closes
 document.getElementById('wclose').onclick=()=>{sh.hidden=true};
 function initMap(){if(map||typeof L==='undefined')return;const el=document.getElementById('wmap');if(!el.offsetWidth)return;
  map=L.map(el,{scrollWheelZoom:false,tap:true}).setView([41.699,44.795],15);
- L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png',{maxZoom:19,attribution:'© OpenStreetMap © CARTO'}).addTo(map);
+ L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png',{maxZoom:19,attribution:'© OpenStreetMap'}).addTo(map);
  L.polyline(S.map(s=>[s[3],s[4]]),{color:'#A8282C',weight:4,dashArray:'2 9',lineCap:'round'}).addTo(map);
  mk=S.map((s,i)=>L.marker([s[3],s[4]],{icon:L.divIcon({className:'',html:`<div class="wpin"><b>${i+1}</b></div>`,iconSize:[30,30],iconAnchor:[15,30]}),title:s[1]}).addTo(map).on('click',()=>openStop(i)));
  map.fitBounds(L.latLngBounds(S.map(s=>[s[3],s[4]])),{padding:[24,24]});}
