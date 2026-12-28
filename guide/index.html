@@ -206,6 +206,30 @@ section.w>h2+p{color:var(--mut)}
 .gbody .where{border-left:0;border-radius:16px}
 .gclose{border-radius:50%}
 
+
+.tpop{position:fixed;inset:0;z-index:40;display:grid;place-items:center;background:rgba(18,53,44,.45);padding:20px;opacity:0;transition:opacity .3s}
+.tpop.on{opacity:1}
+.tpop[hidden]{display:none}
+.tbox{display:flex;flex-direction:column;align-items:center;max-width:340px;transform:scale(.3) translateY(80px) rotate(-12deg);transition:transform .7s cubic-bezier(.2,1.6,.4,1)}
+.tpop.on .tbox{transform:none}
+.tree{width:200px;height:auto;margin-bottom:-14px;position:relative;z-index:1;filter:drop-shadow(0 10px 18px rgba(0,0,0,.25))}
+.tree .body{transform-origin:80px 178px;animation:sway 2.6s ease-in-out infinite}
+.tree .eyes{transform-origin:80px 112px;animation:blink 3.8s infinite}
+.tree .star{transform-origin:80px 22px;animation:twinkle 1.6s ease-in-out infinite}
+@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(4deg)}}
+@keyframes blink{0%,44%,50%,100%{transform:scaleY(1)}47%{transform:scaleY(.1)}}
+@keyframes twinkle{0%,100%{transform:scale(1) rotate(0)}50%{transform:scale(1.18) rotate(12deg)}}
+.bubble{background:#fff;border-radius:28px;padding:26px 22px 20px;text-align:center;box-shadow:0 18px 50px rgba(18,53,44,.3)}
+.bubble h3{font-size:28px;color:var(--g)}
+.bubble p{margin:10px 0 16px;font-size:15.5px;color:var(--mut)}
+.tbtn{display:flex;gap:8px;justify-content:center}
+.tbtn button{border:0;border-radius:999px;min-height:48px;padding:0 22px;font:700 16px "Golos Text",sans-serif;cursor:pointer;background:var(--red);color:#fff}
+.tbtn button:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.tbtn button.later{background:rgba(18,53,44,.08);color:var(--ink)}
+.tfab{position:fixed;right:14px;bottom:calc(16px + env(safe-area-inset-bottom));z-index:20;width:58px;height:58px;border-radius:50%;border:0;background:#fff;box-shadow:0 8px 22px rgba(18,53,44,.25);padding:8px;cursor:pointer}
+.tfab[hidden]{display:none}
+.tfab svg{width:100%;height:100%;display:block}
+@media (prefers-reduced-motion:reduce){.tbox{transform:none;transition:none}.tree .body,.tree .eyes,.tree .star{animation:none}}
 </style>
 </head>
 <body>
@@ -458,7 +482,31 @@ history.scrollRestoration='manual';addEventListener('hashchange',show);show();ad
 .gclose{position:absolute;top:8px;right:8px;width:44px;height:44px;border:0;background:none;font:700 26px/1 sans-serif;color:var(--ink);cursor:pointer}
 @media (prefers-reduced-motion:reduce){.gtab{animation:none}.gcard,.gift .lid,.gbody,.gift .spark{transition:none}}
 </style>
-<button class="gtab" id="gtab" aria-haspopup="dialog"><svg viewBox="0 0 40 40" aria-hidden="true"><rect x="7" y="17" width="26" height="18" fill="#FFF4E0"/><rect x="5" y="11" width="30" height="7" fill="#E2A73A"/><rect x="18" y="11" width="4" height="24" fill="#A8282C"/><path d="M20 11q-8-9-10-3q0 4 10 3q8-9 10-3q0 4-10 3z" fill="none" stroke="#E2A73A" stroke-width="2.5"/></svg>Распаковать подарочный совет</button>
+<div class="tpop" id="tpop" hidden role="dialog" aria-modal="true" aria-labelledby="tpt">
+ <div class="tbox">
+  <svg class="tree" viewBox="0 0 160 190" aria-hidden="true">
+   <g class="star"><path d="M80 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#E2A73A"/></g>
+   <g class="body">
+    <path d="M80 30 120 78H40z" fill="#2F7A63"/>
+    <path d="M80 56 134 118H26z" fill="#256A55"/>
+    <path d="M80 88 146 160H14z" fill="#1F5A4A"/>
+    <rect x="70" y="160" width="20" height="18" rx="3" fill="#8A5A2B"/>
+    <g class="face">
+     <g class="eyes"><ellipse cx="66" cy="112" rx="5" ry="6.5" fill="#12352C"/><ellipse cx="94" cy="112" rx="5" ry="6.5" fill="#12352C"/><circle cx="67.6" cy="109.6" r="1.8" fill="#fff"/><circle cx="95.6" cy="109.6" r="1.8" fill="#fff"/></g>
+     <ellipse cx="56" cy="124" rx="6" ry="4" fill="#F28C8C" opacity=".75"/><ellipse cx="104" cy="124" rx="6" ry="4" fill="#F28C8C" opacity=".75"/>
+     <path d="M68 124q12 13 24 0" fill="none" stroke="#12352C" stroke-width="4" stroke-linecap="round"/>
+    </g>
+    <g class="balls"><circle cx="48" cy="98" r="5" fill="#A8282C"/><circle cx="114" cy="92" r="5" fill="#E2A73A"/><circle cx="36" cy="148" r="5.5" fill="#E2A73A"/><circle cx="124" cy="146" r="5.5" fill="#A8282C"/><circle cx="80" cy="70" r="4.5" fill="#EAF0FA"/></g>
+   </g>
+  </svg>
+  <div class="bubble">
+   <h3 id="tpt">Псс, у меня для вас подарок</h3>
+   <p>Один совет, без которого Новый год в Грузии будет не таким. Распакуем?</p>
+   <div class="tbtn"><button id="tyes">Распаковать</button><button id="tno" class="later">Позже</button></div>
+  </div>
+ </div>
+</div>
+<button class="tfab" id="tfab" hidden aria-label="Открыть подарочный совет"><svg viewBox="0 0 160 190" aria-hidden="true"><path d="M80 30 120 78H40z" fill="#2F7A63"/><path d="M80 56 134 118H26z" fill="#256A55"/><path d="M80 88 146 160H14z" fill="#1F5A4A"/><path d="M80 4l6 13 14 2-10 10 2 14-12-7-12 7 2-14-10-10 14-2z" fill="#E2A73A"/><circle cx="66" cy="112" r="6" fill="#fff"/><circle cx="94" cy="112" r="6" fill="#fff"/><path d="M68 126q12 12 24 0" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round"/></svg></button>
 <div class="gbox" id="gbox" hidden role="dialog" aria-modal="true" aria-labelledby="gt">
  <div class="gcard">
   <button class="gclose" id="gclose" aria-label="Закрыть">×</button>
@@ -479,10 +527,18 @@ history.scrollRestoration='manual';addEventListener('hashchange',show);show();ad
 </div>
 <script>
 {
-const t=document.getElementById('gtab'),b=document.getElementById('gbox'),c=document.getElementById('gclose');
+const b=document.getElementById('gbox'),c=document.getElementById('gclose'),tp=document.getElementById('tpop'),fab=document.getElementById('tfab');
 const open=()=>{b.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>b.classList.add('open')));c.focus()};
-const close=()=>{b.classList.remove('open');setTimeout(()=>{b.hidden=true;t.focus()},250)};
-t.onclick=open;c.onclick=close;b.onclick=e=>{if(e.target===b)close()};
+const close=()=>{b.classList.remove('open');setTimeout(()=>{b.hidden=true;fab.hidden=false},250)};
+const hideTree=()=>{tp.classList.remove('on');setTimeout(()=>{tp.hidden=true},300)};
+const showTree=()=>{tp.hidden=false;requestAnimationFrame(()=>requestAnimationFrame(()=>tp.classList.add('on')));document.getElementById('tyes').focus()};
+document.getElementById('tyes').onclick=()=>{hideTree();setTimeout(open,250)};
+document.getElementById('tno').onclick=()=>{hideTree();fab.hidden=false};
+tp.onclick=e=>{if(e.target===tp){hideTree();fab.hidden=false}};
+fab.onclick=open;c.onclick=close;b.onclick=e=>{if(e.target===b)close()};
+let seen=false;try{seen=sessionStorage.getItem('treeSeen')==='1'}catch(e){}
+if(seen){fab.hidden=false}else{setTimeout(()=>{if(b.hidden){showTree();try{sessionStorage.setItem('treeSeen','1')}catch(e){}}},7000)}
+addEventListener('keydown',e=>{if(e.key==='Escape'&&!tp.hidden){hideTree();fab.hidden=false}});
 addEventListener('keydown',e=>{if(e.key==='Escape'&&!b.hidden)close()});
 }
 </script>
