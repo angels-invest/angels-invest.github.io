@@ -228,6 +228,34 @@ section.w>h2+p{color:var(--mut)}
 .tfab[hidden]{display:none}
 .tfab svg{width:100%;height:100%;display:block}
 @media (prefers-reduced-motion:reduce){.tbox{transform:none;transition:none}.pmark{animation:none!important;opacity:.9;transform:rotate(-18deg)}}
+.fx{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:16px}
+.fx div{background:#fff;border-radius:22px;padding:16px 14px}
+.fx b{display:block;white-space:nowrap;font-family:Oswald,sans-serif;font-weight:600;font-size:26px;line-height:1;color:var(--g)}
+.fx span{display:block;font-size:13px;color:var(--mut);margin-top:6px}
+.ld{color:var(--mut);font-size:15px}
+.conv{background:#fff;border-radius:22px;padding:16px;margin-top:10px}
+.conv label{font-weight:700;font-size:14px;color:var(--mut)}
+.cvrow{display:flex;gap:8px;margin-top:8px}
+.cvrow input{flex:1;min-width:0;border:0;background:#EEF4F0;border-radius:14px;padding:12px 14px;font:600 20px "Golos Text",sans-serif;color:var(--ink)}
+.seg2{display:flex;background:#EEF4F0;border-radius:14px;padding:4px}
+.seg2 button{border:0;background:none;border-radius:10px;min-width:44px;min-height:40px;font:700 18px "Golos Text",sans-serif;color:var(--ink);cursor:pointer}
+.seg2 button.on{background:var(--g);color:#fff}
+.cvout{margin:12px 0 0;font-size:17px;font-weight:600}
+.fxnote{font-size:13px;color:var(--mut);margin-top:10px}
+.wh{font-size:30px;margin:28px 0 4px;color:var(--g)}
+.wx{display:flex;flex-direction:column;gap:10px;margin-top:12px}
+.wc{background:#fff;border-radius:22px;padding:16px 18px}
+.wc .top{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+.wc h4{margin:0;font-family:Oswald,sans-serif;font-weight:600;font-size:24px}
+.wc .now{font-family:Oswald,sans-serif;font-weight:600;font-size:34px;color:var(--g);white-space:nowrap}
+.wc .cond{font-size:14px;color:var(--mut);margin:2px 0 10px}
+.wc .days3{display:flex;gap:6px;margin-bottom:10px}
+.wc .days3 span{flex:1;background:#F3F6F2;border-radius:12px;padding:6px 8px;font-size:13px;line-height:1.3;text-align:center}
+.wc .days3 b{display:block;font-size:12px;color:var(--mut);font-weight:600}
+.wc .wear{font-size:15px;background:#EEF4F0;border-radius:14px;padding:10px 12px}
+.wc .wear b{color:var(--g)}
+.wc.mt .wear{background:#EAF0FA}
+
 </style>
 </head>
 <body>
@@ -250,6 +278,9 @@ section.w>h2+p{color:var(--mut)}
 
 <section class="w stamps" data-view="menu">
  <div class="sheet">
+  <a class="stamp wide" href="#now" style="--c:#2F7A63;--i:#F4EBD2"><span class="val">7 городов</span>
+   <svg viewBox="0 0 200 100" aria-hidden="true"><circle cx="58" cy="44" r="20" fill="#E2A73A"/><g stroke="#E2A73A" stroke-width="4" stroke-linecap="round"><path d="M58 12v-6M58 82v-6M26 44h-6M96 44h-6M35 21l-4-4M85 71l-4-4M35 67l-4 4M85 17l-4 4"/></g><path d="M70 66a16 16 0 0 1 16-16a20 20 0 0 1 38 4a13 13 0 0 1 2 26H78a12 12 0 0 1-8-14z" fill="#F4EBD2"/><g font-family="Oswald,sans-serif" font-weight="600" fill="#F4EBD2"><text x="140" y="36" font-size="22">₾ $</text><text x="140" y="66" font-size="22">₽</text></g></svg>
+   <b>Курс и погода</b><small>Доллар, рубль и лари сейчас, погода по городам и что надеть</small></a>
   <a class="stamp wide" href="#quiet" style="--c:#1F5A4A;--i:#EFEAE0"><span class="val">3 места</span>
    <svg viewBox="0 0 200 100" aria-hidden="true"><circle cx="158" cy="26" r="11" fill="#E6B54A"/><path d="M0 100 60 34l30 30 38-46 42 52 30-20v50z" fill="#8FC2AE"/><path d="M128 18l14 18-6-2-8 7-7-7-7 3z" fill="#fff"/><path d="M0 100l44-26 40 14 46-24 70 36z" fill="#123A30"/><path d="M78 92V76l7-8 7 8v16z M84 62h2v6h-2z" fill="#EFEAE0"/></svg>
    <b>Тихо и атмосферно</b><small>Горы, маленькие города, вино у камина</small></a>
@@ -362,6 +393,20 @@ section.w>h2+p{color:var(--mut)}
  </article>
 </section>
 
+<section class="w" id="now">
+ <h2>Курс и погода</h2>
+ <p>Обновляется само при каждом открытии гайда.</p>
+ <div class="fx" id="fx"><p class="ld">Загружаем курс…</p></div>
+ <div class="conv">
+  <label for="cv">Посчитать</label>
+  <div class="cvrow"><input id="cv" type="number" inputmode="decimal" value="10000" min="0"><div class="seg2" role="group" aria-label="Валюта"><button data-c="rub" class="on">₽</button><button data-c="usd">$</button><button data-c="gel">₾</button></div></div>
+  <p class="cvout" id="cvout"></p>
+ </div>
+ <p class="fxnote">Средний рыночный курс. В обменниках он немного хуже, в аэропорту заметно хуже.</p>
+ <h3 class="wh">Погода и что надеть</h3>
+ <div class="wx" id="wx"><p class="ld">Загружаем погоду…</p></div>
+</section>
+
 <section class="w" id="walk">
  <h2>Новогодний Тбилиси пешком</h2>
  <p>Наш маршрут на один день: от сувенирного рынка и книжного кафе в Старом городе через Сололаки и главную ёлку до Веры. Около 3 км, с остановками 5–6 часов. Нажмите на точку на карте, чтобы увидеть место.</p>
@@ -435,7 +480,7 @@ document.getElementById('sp').innerHTML=P.map(p=>`<div><span><b>${p[0]}</b><p>${
 <div class="nextbox" id="nx" data-hidden></div>
 <script>
 {
-const V=[["quiet","Тихо и атмосферно"],["loud","Шумно и празднично"],["walk","Тбилиси пешком"],["food","Что попробовать"],["tradition","Традиции"],["tbilisi","Тбилиси"],["gifts","Подарки"],["practice","Практика"]];
+const V=[["now","Курс и погода"],["quiet","Тихо и атмосферно"],["loud","Шумно и празднично"],["walk","Тбилиси пешком"],["food","Что попробовать"],["tradition","Традиции"],["tbilisi","Тбилиси"],["gifts","Подарки"],["practice","Практика"]];
 const bar=document.getElementById('bar'),nx=document.getElementById('nx'),chips=document.getElementById('chips');
 chips.innerHTML=V.map(v=>`<a href="#${v[0]}">${v[1]}</a>`).join('');
 const first=document.querySelector('header.hero');first.after(bar);
@@ -566,6 +611,47 @@ function initMap(){if(map||typeof L==='undefined')return;const el=document.getEl
  mk=S.map((s,i)=>L.marker([s[3],s[4]],{icon:L.divIcon({className:'',html:`<div class="wpin"><b>${i+1}</b></div>`,iconSize:[30,30],iconAnchor:[15,30]}),title:s[1]}).addTo(map).on('click',()=>openStop(i)));
  map.fitBounds(L.latLngBounds(S.map(s=>[s[3],s[4]])),{padding:[24,24]});}
 addEventListener('hashchange',()=>setTimeout(initMap,50));setTimeout(initMap,300);
+}
+</script>
+
+<script>
+{
+const C=[["Тбилиси",41.7151,44.8271,0],["Батуми",41.6168,41.6367,0],["Кутаиси",42.2679,42.6946,0],["Сигнахи",41.6197,45.9224,0],["Гудаури",42.4776,44.4789,1],["Казбеги",42.6575,44.6437,1],["Бакуриани",41.7497,43.5306,1]];
+const WC=c=>c===0?'ясно':c<=2?'переменная облачность':c===3?'пасмурно':c<=48?'туман':c<=57?'морось':c<=67?'дождь':c<=77?'снег':c<=82?'ливень':c<=86?'снегопад':'гроза';
+const DN=['вс','пн','вт','ср','чт','пт','сб'];
+const r=n=>Math.round(n);
+function wear(mx,mn,rain,snow,wind,mt){
+ let w=mn<=-8?'Пуховик, термобельё, шапка, шарф, перчатки и зимние ботинки':mx<=0?'Пуховик, шапка, шарф, перчатки и тёплая непромокаемая обувь':mx<=7?'Тёплая куртка или пальто, свитер, шапка и закрытая обувь':mx<=13?'Демисезонная куртка, свитер и шарф':mx<=19?'Лёгкая куртка или худи':'Футболка и кофта на вечер';
+ const x=[];if(snow>0.5)x.push('обувь с протектором, на машине цепи или зимняя резина');else if(rain>1)x.push('зонт и обувь, которая не промокает');
+ if(wind>35)x.push('ветрозащита и капюшон');if(mt)x.push('солнцезащитные очки и крем: в горах яркое солнце');
+ return '<b>Что надеть:</b> '+w+(x.length?'. Ещё: '+x.join(', '):'')+'.';
+}
+async function loadFx(){
+ const el=document.getElementById('fx');
+ try{
+  let j;try{j=await fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json());if(j.result!=='success')throw 0;j=j.rates}
+  catch(e){const k=await fetch('https://cdn.jsdelivr.net/npm/@fawazahmed0/currency-api@latest/v1/currencies/usd.json').then(r=>r.json());j={GEL:k.usd.gel,RUB:k.usd.rub}}
+  const gel=j.GEL,rub=j.RUB;window.__fx={gel,rub};
+  const f2=(n,d)=>n.toFixed(d).replace('.',',');el.innerHTML=`<div><b>${f2(gel,2)} ₾</b><span>за 1 доллар</span></div><div><b>${f2(rub,1)} ₽</b><span>за 1 доллар</span></div><div><b>${f2(rub/gel,1)} ₽</b><span>за 1 лари</span></div>`;
+  conv();
+ }catch(e){el.innerHTML='<p class="ld">Курс не загрузился. Проверьте интернет и обновите страницу.</p>'}
+}
+let cur='rub';
+function conv(){const f=window.__fx;if(!f)return;const v=parseFloat(document.getElementById('cv').value)||0;const usd=cur==='usd'?v:cur==='rub'?v/f.rub:v/f.gel;const fm=n=>n.toLocaleString('ru-RU',{maximumFractionDigits:0});
+ const out=[];if(cur!=='gel')out.push(fm(usd*f.gel)+' ₾');if(cur!=='usd')out.push(fm(usd)+' $');if(cur!=='rub')out.push(fm(usd*f.rub)+' ₽');document.getElementById('cvout').textContent='≈ '+out.join('  ·  ');}
+document.getElementById('cv').addEventListener('input',conv);
+document.querySelectorAll('.seg2 button').forEach(b=>b.onclick=()=>{document.querySelectorAll('.seg2 button').forEach(x=>x.classList.toggle('on',x===b));cur=b.dataset.c;conv()});
+async function loadWx(){
+ const el=document.getElementById('wx');
+ try{
+  const u='https://api.open-meteo.com/v1/forecast?latitude='+C.map(c=>c[1]).join(',')+'&longitude='+C.map(c=>c[2]).join(',')+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weather_code,wind_speed_10m_max&timezone=Asia%2FTbilisi&forecast_days=3';
+  let j=await fetch(u).then(r=>r.json());if(!Array.isArray(j))j=[j];
+  el.innerHTML=j.map((d,i)=>{const c=C[i],D=d.daily;const days=D.time.map((t,k)=>`<span><b>${k===0?'сегодня':DN[new Date(t+'T12:00').getDay()]}</b>${r(D.temperature_2m_min[k])}…${r(D.temperature_2m_max[k])}°<br>${WC(D.weather_code[k])}</span>`).join('');
+   return `<div class="wc${c[3]?' mt':''}"><div class="top"><h4>${c[0]}</h4><span class="now">${r(d.current.temperature_2m)>0?'+':''}${r(d.current.temperature_2m)}°</span></div><p class="cond">Сейчас ${WC(d.current.weather_code)}${c[3]?', горы':''}</p><div class="days3">${days}</div><p class="wear">${wear(D.temperature_2m_max[0],D.temperature_2m_min[0],D.precipitation_sum[0],D.snowfall_sum[0],D.wind_speed_10m_max[0],c[3])}</p></div>`}).join('');
+ }catch(e){el.innerHTML='<p class="ld">Погода не загрузилась. Проверьте интернет и обновите страницу.</p>'}
+}
+let done=false;function go(){if(done)return;if(location.hash==='#now'||document.getElementById('now').offsetParent){done=true;loadFx();loadWx()}}
+addEventListener('hashchange',go);setTimeout(go,200);
 }
 </script>
 
