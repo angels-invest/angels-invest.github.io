@@ -256,6 +256,12 @@ section.w>h2+p{color:var(--mut)}
 .wc .wear b{color:var(--g)}
 .wc.mt .wear{background:#EAF0FA}
 
+
+.hnow{position:relative;z-index:3;display:flex;flex-wrap:wrap;gap:6px;margin:-4px 0 16px;text-decoration:none;max-width:calc(100% - 150px)}
+.hnow span{background:rgba(31,90,74,.1);color:var(--g);border-radius:999px;padding:7px 12px;font-size:14px;font-weight:700;white-space:nowrap}
+.pwx{font-size:14px;background:#EEF4F0;border-radius:14px;padding:9px 12px;margin:0 0 12px}
+.pwx b{color:var(--g)}
+.loud .pwx{background:#F8ECEA}.loud .pwx b{color:var(--red)}
 </style>
 </head>
 <body>
@@ -263,6 +269,7 @@ section.w>h2+p{color:var(--mut)}
 <header class="hero" data-view="menu">
  <div class="w">
   <p class="brand">Angels Media</p>
+  <a class="hnow" href="#now" aria-label="Курс и погода подробнее"><span id="hw">Тбилиси …</span><span id="hf">Курс …</span><span id="hf2" hidden></span></a>
   <h1>Грузия<br>в январе</h1>
   <svg class="postmark" viewBox="0 0 160 160" aria-hidden="true">
    <defs><path id="pmc" d="M80 80m-58 0a58 58 0 1 1 116 0a58 58 0 1 1-116 0"/></defs>
@@ -278,9 +285,6 @@ section.w>h2+p{color:var(--mut)}
 
 <section class="w stamps" data-view="menu">
  <div class="sheet">
-  <a class="stamp wide" href="#now" style="--c:#2F7A63;--i:#F4EBD2"><span class="val">7 городов</span>
-   <svg viewBox="0 0 200 100" aria-hidden="true"><circle cx="58" cy="44" r="20" fill="#E2A73A"/><g stroke="#E2A73A" stroke-width="4" stroke-linecap="round"><path d="M58 12v-6M58 82v-6M26 44h-6M96 44h-6M35 21l-4-4M85 71l-4-4M35 67l-4 4M85 17l-4 4"/></g><path d="M70 66a16 16 0 0 1 16-16a20 20 0 0 1 38 4a13 13 0 0 1 2 26H78a12 12 0 0 1-8-14z" fill="#F4EBD2"/><g font-family="Oswald,sans-serif" font-weight="600" fill="#F4EBD2"><text x="140" y="36" font-size="22">₾ $</text><text x="140" y="66" font-size="22">₽</text></g></svg>
-   <b>Курс и погода</b><small>Доллар, рубль и лари сейчас, погода по городам и что надеть</small></a>
   <a class="stamp wide" href="#quiet" style="--c:#1F5A4A;--i:#EFEAE0"><span class="val">3 места</span>
    <svg viewBox="0 0 200 100" aria-hidden="true"><circle cx="158" cy="26" r="11" fill="#E6B54A"/><path d="M0 100 60 34l30 30 38-46 42 52 30-20v50z" fill="#8FC2AE"/><path d="M128 18l14 18-6-2-8 7-7-7-7 3z" fill="#fff"/><path d="M0 100l44-26 40 14 46-24 70 36z" fill="#123A30"/><path d="M78 92V76l7-8 7 8v16z M84 62h2v6h-2z" fill="#EFEAE0"/></svg>
    <b>Тихо и атмосферно</b><small>Горы, маленькие города, вино у камина</small></a>
@@ -316,6 +320,7 @@ section.w>h2+p{color:var(--mut)}
   <div>
    <h3>Сигнахи и Кахетия</h3>
    <p class="meta">1,5-2 часа от Тбилиси<br>теплее, чем в горах</p>
+   <p class="pwx" data-wx="Сигнахи" hidden></p>
    <p>Маленький город на холме с крепостной стеной и видом на Алазанскую долину и заснеженный Кавказ. Зимой туристов мало, и в январе здесь особенно тихо. Рядом монастырь Бодбе, вокруг семейные винодельни, где вино делают в квеври, глиняных кувшинах в земле.</p>
    <div class="tip">Остановитесь в семейном гестхаусе, а не в отеле: хозяева накормят домашним, а вечером позовут к столу.<small>Совет команды Angels</small></div>
    <div class="try"><span>Вино из квеври</span><span>Мцвади на углях лозы</span><span>Чурчхела</span><span>Шоти из тоне</span></div>
@@ -326,6 +331,7 @@ section.w>h2+p{color:var(--mut)}
   <div>
    <h3>Казбеги (Степанцминда)</h3>
    <p class="meta">3 часа от Тбилиси через Крестовый перевал<br>снег гарантирован</p>
+   <p class="pwx" data-wx="Казбеги" hidden></p>
    <p>Деревня у подножия Казбека и церковь Гергети на высоте больше 2 000 метров, к которой зимой поднимаются пешком по снегу или на внедорожнике. В ясный день вид такой, что про телефон забываешь.</p>
    <div class="tip">По дороге остановитесь в Пасанаури: хинкали здесь считаются самыми правильными в Грузии.<small>Совет команды Angels</small></div>
    <div class="try"><span>Хинкали в Пасанаури</span><span>Горный мёд</span><span>Хачапури в печи</span></div>
@@ -337,6 +343,7 @@ section.w>h2+p{color:var(--mut)}
   <div>
    <h3>Боржоми и Бакуриани</h3>
    <p class="meta">2,5-3 часа от Тбилиси<br>для семей с детьми</p>
+   <p class="pwx" data-wx="Бакуриани" hidden></p>
    <p>Боржоми: старый курортный парк и горячие серные бассейны под открытым небом, в которых особенно хорошо сидеть, когда вокруг снег. Выше в горах Бакуриани с пологими трассами, на которых учатся кататься дети.</p>
    <div class="try"><span>Боржоми прямо из источника</span><span>Горячие серные бассейны</span><span>Детские трассы</span></div>
   </div>
@@ -352,6 +359,7 @@ section.w>h2+p{color:var(--mut)}
   <div>
    <h3>Новый год на озере Лопота</h3>
    <p class="meta">Кахетия, около 2 часов от Тбилиси<br>31 декабря – 3 января</p>
+   <p class="pwx" data-wx="Лопота" hidden></p>
    <p>Курорт Lopota Lake на берегу озера в Кахетии устраивает праздник на четыре дня. Хороший вариант, если хочется и праздника, и природы, и отдыха с детьми.</p>
    <ul class="days">
     <li><b>31 декабря</b>Гала-ужин, концерт (Георгий Гигашвили, Нини Нуцубидзе, Като Кварацхелия, Никала) и диджей-сет в Lopota Jazz Club</li>
@@ -368,6 +376,7 @@ section.w>h2+p{color:var(--mut)}
   <div>
    <h3>Новогодняя ночь в Тбилиси</h3>
    <p class="meta">31 декабря<br>весь город</p>
+   <p class="pwx" data-wx="Тбилиси" hidden></p>
    <p>В полночь салют запускают не только на площадях, а почти с каждого двора и балкона, и небо над городом горит минут двадцать. Главная ёлка стоит на площади Первой Республики, вдоль Руставели огни и музыка.</p>
    <div class="tip">Встречайте полночь там, откуда видно весь город: на Мтацминде или на смотровой у Нарикалы. Подниматься лучше заранее, к одиннадцати.<small>Совет команды Angels</small></div>
    <div class="try"><span>Салют над всем городом</span><span>Ёлка на площади Первой Республики</span><span>Гозинаки</span></div>
@@ -378,6 +387,7 @@ section.w>h2+p{color:var(--mut)}
   <div>
    <h3>Ярмарки и Алило</h3>
    <p class="meta">Тбилиси<br>с середины декабря до 7 января</p>
+   <p class="pwx" data-wx="Тбилиси" hidden></p>
    <p>7 января, на Рождество, по Тбилиси проходит Алило: шествие в национальных костюмах с песнями, сбор угощений для тех, кому они нужнее. Перед праздниками в городе работают новогодние ярмарки, одна из самых красивых в этом году в отеле Biltmore.</p>
    <div class="try"><span>Шествие Алило 7 января</span><span>Ярмарка в Biltmore</span><span>Глинтвейн и чурчхела</span></div>
   </div>
@@ -387,6 +397,7 @@ section.w>h2+p{color:var(--mut)}
   <div>
    <h3>Батуми у моря</h3>
    <p class="meta">Самый тёплый январь в Грузии<br>около +10 днём</p>
+   <p class="pwx" data-wx="Батуми" hidden></p>
    <p>Новый год на набережной у моря вместо сугробов. Город в огнях, рестораны работают допоздна, а 1 января можно гулять по пустому бульвару в лёгкой куртке.</p>
    <div class="try"><span>Аджарули хачапури</span><span>Борано</span><span>Прогулка по бульвару</span></div>
   </div>
@@ -616,7 +627,7 @@ addEventListener('hashchange',()=>setTimeout(initMap,50));setTimeout(initMap,300
 
 <script>
 {
-const C=[["Тбилиси",41.7151,44.8271,0],["Батуми",41.6168,41.6367,0],["Кутаиси",42.2679,42.6946,0],["Сигнахи",41.6197,45.9224,0],["Гудаури",42.4776,44.4789,1],["Казбеги",42.6575,44.6437,1],["Бакуриани",41.7497,43.5306,1]];
+const C=[["Тбилиси",41.7151,44.8271,0],["Батуми",41.6168,41.6367,0],["Кутаиси",42.2679,42.6946,0],["Сигнахи",41.6197,45.9224,0],["Гудаури",42.4776,44.4789,1],["Казбеги",42.6575,44.6437,1],["Бакуриани",41.7497,43.5306,1],["Лопота",42.044,45.535,0]];
 const WC=c=>c===0?'ясно':c<=2?'переменная облачность':c===3?'пасмурно':c<=48?'туман':c<=57?'морось':c<=67?'дождь':c<=77?'снег':c<=82?'ливень':c<=86?'снегопад':'гроза';
 const DN=['вс','пн','вт','ср','чт','пт','сб'];
 const r=n=>Math.round(n);
@@ -626,7 +637,7 @@ function wear(mx,mn,rain,snow,wind,mt){
  if(wind>35)x.push('ветрозащита и капюшон');if(mt)x.push('солнцезащитные очки и крем: в горах яркое солнце');
  return '<b>Что надеть:</b> '+w+(x.length?'. Ещё: '+x.join(', '):'')+'.';
 }
-async function loadFx(){
+var loadFx=async function(){
  const el=document.getElementById('fx');
  try{
   let j;try{j=await fetch('https://open.er-api.com/v6/latest/USD').then(r=>r.json());if(j.result!=='success')throw 0;j=j.rates}
@@ -646,12 +657,16 @@ async function loadWx(){
  try{
   const u='https://api.open-meteo.com/v1/forecast?latitude='+C.map(c=>c[1]).join(',')+'&longitude='+C.map(c=>c[2]).join(',')+'&current=temperature_2m,weather_code&daily=temperature_2m_max,temperature_2m_min,precipitation_sum,snowfall_sum,weather_code,wind_speed_10m_max&timezone=Asia%2FTbilisi&forecast_days=3';
   let j=await fetch(u).then(r=>r.json());if(!Array.isArray(j))j=[j];
-  el.innerHTML=j.map((d,i)=>{const c=C[i],D=d.daily;const days=D.time.map((t,k)=>`<span><b>${k===0?'сегодня':DN[new Date(t+'T12:00').getDay()]}</b>${r(D.temperature_2m_min[k])}…${r(D.temperature_2m_max[k])}°<br>${WC(D.weather_code[k])}</span>`).join('');
+  window.__wx=j;fillPlaces(j);el.innerHTML=j.map((d,i)=>{const c=C[i],D=d.daily;if(c[0]==='Лопота')return '';const days=D.time.map((t,k)=>`<span><b>${k===0?'сегодня':DN[new Date(t+'T12:00').getDay()]}</b>${r(D.temperature_2m_min[k])}…${r(D.temperature_2m_max[k])}°<br>${WC(D.weather_code[k])}</span>`).join('');
    return `<div class="wc${c[3]?' mt':''}"><div class="top"><h4>${c[0]}</h4><span class="now">${r(d.current.temperature_2m)>0?'+':''}${r(d.current.temperature_2m)}°</span></div><p class="cond">Сейчас ${WC(d.current.weather_code)}${c[3]?', горы':''}</p><div class="days3">${days}</div><p class="wear">${wear(D.temperature_2m_max[0],D.temperature_2m_min[0],D.precipitation_sum[0],D.snowfall_sum[0],D.wind_speed_10m_max[0],c[3])}</p></div>`}).join('');
  }catch(e){el.innerHTML='<p class="ld">Погода не загрузилась. Проверьте интернет и обновите страницу.</p>'}
 }
-let done=false;function go(){if(done)return;if(location.hash==='#now'||document.getElementById('now').offsetParent){done=true;loadFx();loadWx()}}
-addEventListener('hashchange',go);setTimeout(go,200);
+function sg(n){n=r(n);return (n>0?'+':'')+n+'°'}
+function fillPlaces(j){j.forEach((d,i)=>{const c=C[i],D=d.daily;const w=wear(D.temperature_2m_max[0],D.temperature_2m_min[0],D.precipitation_sum[0],D.snowfall_sum[0],D.wind_speed_10m_max[0],c[3]).replace('<b>Что надеть:</b> ','');
+ document.querySelectorAll('[data-wx="'+c[0]+'"]').forEach(p=>{p.innerHTML='<b>Сейчас там '+sg(d.current.temperature_2m)+', '+WC(d.current.weather_code)+'.</b> '+w;p.hidden=false});
+ if(c[0]==='Тбилиси')document.getElementById('hw').textContent='Тбилиси '+sg(d.current.temperature_2m)+', '+WC(d.current.weather_code);});}
+const _fx=loadFx;loadFx=async()=>{await _fx();const f=window.__fx;if(f){document.getElementById('hf').textContent='1 $ = '+f.gel.toFixed(2).replace('.',',')+' ₾';const h2=document.getElementById('hf2');h2.textContent='1 ₾ = '+(f.rub/f.gel).toFixed(1).replace('.',',')+' ₽';h2.hidden=false}else document.getElementById('hf').textContent='Курс валют';};
+loadFx();loadWx();
 }
 </script>
 
