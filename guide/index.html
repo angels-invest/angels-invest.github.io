@@ -664,7 +664,7 @@ async function loadWx(){
 function sg(n){n=r(n);return (n>0?'+':'')+n+'°'}
 function fillPlaces(j){j.forEach((d,i)=>{const c=C[i],D=d.daily;const w=wear(D.temperature_2m_max[0],D.temperature_2m_min[0],D.precipitation_sum[0],D.snowfall_sum[0],D.wind_speed_10m_max[0],c[3]).replace('<b>Что надеть:</b> ','');
  document.querySelectorAll('[data-wx="'+c[0]+'"]').forEach(p=>{p.innerHTML='<b>Сейчас там '+sg(d.current.temperature_2m)+', '+WC(d.current.weather_code)+'.</b> '+w;p.hidden=false});
- if(c[0]==='Тбилиси')document.getElementById('hw').textContent='Тбилиси '+sg(d.current.temperature_2m)+', '+WC(d.current.weather_code);});}
+ if(c[0]==='Тбилиси'){const k=d.current.weather_code;const sc=k===0?'ясно':k<=3?'облачно':k<=48?'туман':k<=67||(k>=80&&k<=82)?'дождь':k<=86?'снег':'гроза';document.getElementById('hw').textContent='Тбилиси '+sg(d.current.temperature_2m)+', '+sc}});}
 const _fx=loadFx;loadFx=async()=>{await _fx();const f=window.__fx;if(f){document.getElementById('hf').textContent='1 $ = '+f.gel.toFixed(2).replace('.',',')+' ₾';const h2=document.getElementById('hf2');h2.textContent='1 ₾ = '+(f.rub/f.gel).toFixed(1).replace('.',',')+' ₽';h2.hidden=false}else document.getElementById('hf').textContent='Курс валют';};
 loadFx();loadWx();
 }
